@@ -2,6 +2,10 @@ const dadosUsuario = JSON.parse(
   localStorage.getItem("usuarioLogado") || "null",
 );
 
+if (!dadosUsuario) {
+  window.location.href = "403.html";
+}
+
 const form = document.getElementById("form-usuario");
 const inputName = document.getElementById("username");
 const inputEmail = document.getElementById("email");

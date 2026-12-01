@@ -1,4 +1,9 @@
 const cardContainer = document.getElementById("card-container");
+const isLogged = localStorage.getItem("usuarioLogado");
+
+if (!isLogged) {
+  window.location.href = "403.html";
+}
 
 const ICON_NAMES = {
   g: "ease",

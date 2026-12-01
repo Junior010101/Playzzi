@@ -592,6 +592,9 @@ const finishQuiz = async (client_id, quiz_id, respostas, tempos) => {
       CONFIG,
     );
 
+    localStorage.removeItem("rankingData");
+    await consultar();
+
     const topQuizzes = await getTopQuizzes();
     await updateTopQuizzesFlag(topQuizzes);
 
