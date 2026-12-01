@@ -106,3 +106,40 @@
     padding-inline: 40px;
   }
 }
+
+/* Media query */
+@media screen and (max-width: 819px) {
+  .header:has(.header__nav) {
+    display: grid;
+    grid-template-columns: auto auto auto; /* Item 1 | Logo | Item 2 */
+    align-items: center;
+    justify-content: center;
+    gap: 16px; /* ajuste o espaçamento conforme precisar */
+  }
+
+  /* Faz nav e ul "desaparecerem" do fluxo de grid para os <li> entrarem direto no grid */
+  .header:has(.header__nav) .header__nav,
+  .header:has(.header__nav) .header__nav-list {
+    display: contents;
+  }
+
+  .header:has(.header__nav) .header__icon {
+    order: 0; /* fica no meio entre order -1 e order 1 */
+  }
+
+  .header:has(.header__nav) .header__item:first-child {
+    order: -1; /* "Proposta" à esquerda */
+  }
+
+  .header:has(.header__nav) .header__item:last-child {
+    order: 1; /* "Prévia" à direita */
+  }
+
+  .header:has(.header__nav) .header__nav {
+    margin-left: 0;
+  }
+
+  .header {
+    justify-content: center;
+  }
+}
