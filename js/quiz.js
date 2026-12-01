@@ -478,12 +478,67 @@ const calcularPercentual = (acertos = 0, totalQuestoes = 0) => {
 };
 
 /**
+ * Consulta os dois quizzes com mais tentativas registradas na tabela Tentativa.
+ * @returns {Promise<number[]>} Lista com os IDs dos 2 quizzes mais jogados (em ordem decrescente de tentativas).
+ */
+const getTopQuizzes = async () => {
+  try {
+    const tentativas = await execute(
+      `SELECT quiz_id, COUNT(*) AS total_tentativas
+       FROM Tentativa
+       GROUP BY quiz_id
+       ORDER BY total_tentativas DESC
+       LIMIT 2`,
+      [],
+      CONFIG,
+    );
+
+    const ids = (Array.isArray(tentativas) ? tentativas : [])
+      .map((row) => Number(row?.[0]))
+      .filter((id) => Number.isFinite(id));
+
+    return ids;
+  } catch (e) {
+    console.error("Erro ao consultar quizzes mais jogados:", e);
+    return [];
+  }
+};
+
+/**
+ * Atualiza o flag mais_jogado nos quizzes: limpa todos e marca como true
+ * os dois quizzes mais jogados recentemente.
+ * @param {number[]} [topQuizzes=[]] - IDs dos quizzes mais jogados (top 2).
+ * @returns {Promise<void>}
+ */
+const updateTopQuizzesFlag = async (topQuizzes = []) => {
+  try {
+    await execute("UPDATE Quiz SET mais_jogado = 0", [], CONFIG);
+
+    const ids = (Array.isArray(topQuizzes) ? topQuizzes : [])
+      .map((id) => Number(id))
+      .filter((id) => Number.isFinite(id))
+      .slice(0, 2);
+
+    if (ids.length === 0) return;
+
+    const placeholders = ids.map(() => "?").join(",");
+    await execute(
+      `UPDATE Quiz SET mais_jogado = 1 WHERE id IN (${placeholders})`,
+      ids,
+      CONFIG,
+    );
+  } catch (e) {
+    console.error("Erro ao atualizar flag de mais_jogado:", e);
+  }
+};
+
+/**
  * Consolida o placar da partida e grava o registro na tabela Tentativa.
  * @param {number|string} [client_id] - ID do cliente, caso não venha do storage.
  * @param {number|string} [quiz_id] - ID do quiz, caso não venha do estado/cache.
  * @param {Object} [respostas=quizState?.respostas] - Mapa de respostas por questão.
  * @param {Object} [tempos=quizState?.tempos] - Mapa de tempos gastos por questão.
- * @returns {Promise<Object|undefined>} Resumo salvo ou undefined se faltar identificador.
+ * @returns {Promise<Object|undefined>} Resumo com cliente_id, quiz_id e topQuizzes ou undefined se faltar identificador.
  */
 const finishQuiz = async (client_id, quiz_id, respostas, tempos) => {
   stopTimer();
@@ -537,6 +592,9 @@ const finishQuiz = async (client_id, quiz_id, respostas, tempos) => {
       CONFIG,
     );
 
+    const topQuizzes = await getTopQuizzes();
+    await updateTopQuizzesFlag(topQuizzes);
+
     saveState({
       ...quizState,
       timerInicio: null,
@@ -550,10 +608,7 @@ const finishQuiz = async (client_id, quiz_id, respostas, tempos) => {
     return {
       cliente_id: cliente,
       quiz_id: quiz,
-      pontuacao,
-      percentual,
-      acertos,
-      erros,
+      topQuizzes,
     };
   } catch (e) {
     console.error("Erro ao salvar tentativa:", e);

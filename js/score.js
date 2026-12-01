@@ -17,7 +17,11 @@ const cameFromQuiz = () => {
 
 const fetchResults = async (quizId) => {
   try {
-    const data = await execute("SELECT * FROM vw_resultado WHERE quiz_id = ?", [quizId], CONFIG);
+    const data = await execute(
+      "SELECT * FROM vw_resultado WHERE quiz_id = ?",
+      [quizId],
+      CONFIG,
+    );
     return data;
   } catch (e) {
     console.error(e);
@@ -95,10 +99,10 @@ const renderScore = async () => {
     window.location.href = "403.html";
   }
 
-  // if (!cameFromQuiz()) {
-  //   window.location.href = "403.html";
-  //   return;
-  // }
+  if (!cameFromQuiz()) {
+    window.location.href = "403.html";
+    return;
+  }
 
   const rawQ = params.get("q");
 

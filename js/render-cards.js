@@ -16,6 +16,99 @@ const DIFFICULTY_MAP = {
   7: ["r", "r", "r"],
 };
 
+const DIFFICULTY_LABELS = {
+  1: "Fácil",
+  2: "Fácil",
+  3: "Média",
+  4: "Média",
+  5: "Difícil",
+  6: "Difícil",
+  7: "Difícil",
+};
+
+const renderFeaturedCards = () => {
+  const container = document.getElementById("featured-cards");
+  let quizzes = JSON.parse(localStorage.getItem("featuredCards")) || [];
+
+  if (quizzes.length === 0) {
+    container.innerHTML = "<p>Nenhum quiz jogado até agora...</p>";
+    return;
+  }
+
+  container.replaceChildren();
+
+  const fragment = document.createDocumentFragment();
+
+  quizzes.forEach((quiz) => {
+    const article = document.createElement("article");
+    article.classList.add("featured-card");
+
+    const a = document.createElement("a");
+    a.href = `quiz.html?q=${encodeURIComponent(encodeId(quiz[0]))}`;
+    a.classList.add("featured__hidden-link");
+
+    const inner = document.createElement("div");
+    inner.classList.add("featured-card__inner");
+
+    const title = document.createElement("h3");
+    title.classList.add("featured-card__title");
+    title.textContent = quiz[1];
+
+    const media = document.createElement("div");
+    media.classList.add("featured-card__media");
+
+    const img = document.createElement("img");
+    img.src = quiz[5]
+      ? `https://${quiz[5]}`
+      : "./assets/images/No_Image_Available.jpg";
+    img.alt = `Ilustração do quiz ${quiz[1]}`;
+    img.classList.add("featured-card__img");
+    img.loading = "lazy";
+
+    media.appendChild(img);
+
+    const footer = document.createElement("div");
+    footer.classList.add("featured-card__footer");
+
+    const description = document.createElement("p");
+    description.classList.add("featured-card__description");
+    description.textContent = quiz[2];
+
+    const difficultyWrap = document.createElement("div");
+    difficultyWrap.classList.add("featured-card__difficulty");
+    difficultyWrap.setAttribute(
+      "aria-label",
+      `Dificuldade: ${DIFFICULTY_LABELS[Number(quiz[3]) || 1] || "Média"}`,
+    );
+
+    const codes = DIFFICULTY_MAP[Number(quiz[3])] || DIFFICULTY_MAP[1];
+
+    codes.forEach((code) => {
+      const icon = document.createElement("img");
+      icon.src = `./assets/icons/${ICON_NAMES[code] || "medium"}.svg`;
+      icon.alt = "";
+      icon.setAttribute("aria-hidden", "true");
+      icon.classList.add("featured-card__difficulty-icon");
+      icon.width = 26;
+      icon.height = 26;
+      difficultyWrap.appendChild(icon);
+    });
+
+    footer.appendChild(description);
+    footer.appendChild(difficultyWrap);
+
+    inner.appendChild(title);
+    inner.appendChild(media);
+    inner.appendChild(footer);
+    a.appendChild(inner);
+    article.appendChild(a);
+
+    fragment.appendChild(article);
+  });
+
+  container.appendChild(fragment);
+};
+
 const updateCardContainer = async () => {
   let data;
 
@@ -30,6 +123,10 @@ const updateCardContainer = async () => {
     window.alert("Erro ao conectar com o banco de dados. Tente novamente.");
     return;
   }
+
+  const featuredCards = data.filter((card) => Number(card[6]) !== 0);
+  localStorage.setItem("featuredCards", JSON.stringify(featuredCards));
+  renderFeaturedCards();
 
   localStorage.setItem("cardContainerData", JSON.stringify(data));
   renderCards("todas");
@@ -159,5 +256,6 @@ if (!localStorage.getItem("cardContainerFilter")) {
 if (!localStorage.getItem("cardContainerData")) {
   updateCardContainer();
 } else {
+  renderFeaturedCards();
   renderCards();
 }
