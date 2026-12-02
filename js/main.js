@@ -1,3 +1,9 @@
+const isLogged = localStorage.getItem("usuarioLogado");
+
+if (isLogged) {
+  window.location.href = "home.html";
+}
+
 const questions = [
   {
     step: 1,
