@@ -1,8 +1,9 @@
 /* 
- * Estrutura BEM (Block, Element, Modifier) aplicada ao CSS:
- * Layout da Página Home
+- Estrutura BEM (Block, Element, Modifier) aplicada ao CSS:
+- Usar classes CSS para toda e qualquer estilização.
+- Usar block__element para elementos filhos do componente principal.
+- Usar block--modifier (ou block__element--modifier) para variações. 
  */
-
 /* Block */
 .home {
   background-color: var(--cinza-bg-home);
@@ -10,7 +11,7 @@
   padding: 24px 16px 80px;
 }
 
-/* Container */
+/* Element */
 .home__container {
   display: flex;
   flex-direction: column;
@@ -20,7 +21,6 @@
   margin: 0 auto;
 }
 
-/* No mobile, 'Mais jogados' aparece antes de 'Descubra!' */
 .home__featured {
   order: 1;
 }
@@ -29,9 +29,7 @@
   order: 2;
 }
 
-/* =========================================
-   Media Query: Desktop (> 820px)
-   ========================================= */
+/* Media query */
 @media screen and (min-width: 820px) {
   .home {
     margin-left: 80px;
@@ -46,7 +44,6 @@
     align-items: start;
   }
 
-  /* No desktop, 'Descubra!' fica na coluna esquerda e 'Mais jogados' na direita */
   .home__discover {
     order: 1;
   }

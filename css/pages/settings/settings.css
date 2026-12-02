@@ -1,16 +1,37 @@
 /* 
  * Estrutura BEM (Block, Element, Modifier) aplicada ao CSS:
- * Página de Configurações da Conta
+ * - Usar classes CSS para toda e qualquer estilização.
+ * - Usar block__element para elementos filhos do componente principal.
+ * - Usar block--modifier (ou block__element--modifier) para variações. 
  */
-
-/* Block: Settings */
+/* Block */
 .settings {
   background-color: var(--cinza-bg-home);
   min-height: calc(100vh - 75px);
   padding: 24px 16px 80px;
 }
 
-/* Container */
+.settings-section {
+  background-color: var(--branco);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.settings-theme {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Element */
 .settings__container {
   display: flex;
   flex-direction: column;
@@ -20,7 +41,6 @@
   gap: 8px;
 }
 
-/* Page Title */
 .settings__title {
   font-family: var(--font-titles);
   font-size: 1.75rem;
@@ -29,20 +49,6 @@
   margin-bottom: 20px;
 }
 
-/* Block: Settings Section Card */
-.settings-section {
-  background-color: var(--branco);
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  margin-bottom: 20px;
-}
-
-.settings-section--danger {
-  background-color: #fef2f2;
-}
-
-/* Section Title */
 .settings-section__title {
   font-family: var(--font-titles);
   font-size: 1.25rem;
@@ -51,18 +57,6 @@
   margin-bottom: 20px;
 }
 
-.settings-section--danger .settings-section__title {
-  color: #b91c1c;
-}
-
-/* Block: Form */
-.settings-form {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* Form Field */
 .settings-form__field {
   display: flex;
   flex-direction: column;
@@ -91,29 +85,18 @@
   width: 100%;
   box-sizing: border-box;
 }
-
 .settings-form__input:focus {
   border-color: var(--dark-blue);
   box-shadow: 0 0 0 3px rgba(55, 85, 119, 0.12);
 }
-
 .settings-form__input::placeholder {
   color: #b0bcc9;
-}
-
-/* Password Field Wrapper */
-.settings-form__field--password {
-  position: relative;
 }
 
 .settings-form__input-wrapper {
   position: relative;
   display: flex;
   align-items: center;
-}
-
-.settings-form__input--password {
-  padding-right: 52px;
 }
 
 .settings-form__toggle-btn {
@@ -152,18 +135,10 @@
   pointer-events: none;
 }
 
-/* Submit Button */
 .settings-form__btn {
   width: 100%;
   min-height: 60px;
   font-size: 1.0625rem;
-}
-
-/* Block: Theme Switcher */
-.settings-theme {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
 }
 
 .settings-theme__option {
@@ -187,11 +162,6 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.settings-theme__option--active {
-  border-color: var(--dark-blue);
-  box-shadow: 0 0 0 3px rgba(55, 85, 119, 0.12);
-}
-
 .settings-theme__icon {
   width: 56px;
   height: 56px;
@@ -200,16 +170,6 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.settings-theme__icon--light {
-  background-color: #f3f4f6;
-  color: #6b7280;
-}
-
-.settings-theme__icon--dark {
-  background-color: #1f2937;
-  color: var(--branco);
 }
 
 .settings-theme__icon svg {
@@ -224,7 +184,6 @@
   color: var(--color-text);
 }
 
-/* Danger description */
 .settings-section__description {
   font-family: var(--font-body);
   font-size: 0.9375rem;
@@ -233,7 +192,54 @@
   margin-bottom: 20px;
 }
 
-/* Danger Button */
+.indisponivel-dark {
+  position: relative;
+}
+
+.indisponivel-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../../../assets/images/indisponivel.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Modifier */
+.settings-section--danger {
+  background-color: #fef2f2;
+}
+
+.settings-section--danger .settings-section__title {
+  color: #b91c1c;
+}
+
+.settings-form__field--password {
+  position: relative;
+}
+
+.settings-form__input--password {
+  padding-right: 52px;
+}
+
+.settings-theme__option--active {
+  border-color: var(--dark-blue);
+  box-shadow: 0 0 0 3px rgba(55, 85, 119, 0.12);
+}
+
+.settings-theme__icon--light {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.settings-theme__icon--dark {
+  background-color: #1f2937;
+  color: var(--branco);
+}
+
 .settings-section__btn--danger {
   width: 100%;
   min-height: 60px;
@@ -265,7 +271,6 @@
   box-shadow: none;
 }
 
-/* Por padrão: Mostra o olho aberto, esconde o olho fechado */
 .settings-form__toggle-btn .settings-form__toggle-icon--open {
   display: inline-block;
 }
@@ -274,7 +279,6 @@
   display: none;
 }
 
-/* Quando o botão está com a classe .is-visible (senha visível): Inverte */
 .settings-form__toggle-btn.is-visible .settings-form__toggle-icon--open {
   display: none;
 }
@@ -283,25 +287,7 @@
   display: inline-block;
 }
 
-.indisponivel-dark {
-  position: relative;
-}
-
-.indisponivel-dark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("../../../assets/images/indisponivel.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* =========================================
-   Media Query: Desktop (> 820px)
-   ========================================= */
+/* Media query */
 @media screen and (min-width: 820px) {
   .settings {
     margin-left: 80px;

@@ -156,7 +156,6 @@
     background-color 0.2s ease;
 }
 
-/* Esconde o radio nativo mantendo-o acessível no fluxo/teclado */
 .quiz__radio {
   position: absolute;
   opacity: 0;
@@ -165,7 +164,6 @@
   pointer-events: none;
 }
 
-/* Marcador padrão (círculo neutro antes de responder) */
 .quiz__marker {
   flex-shrink: 0;
   width: 22px;
@@ -178,13 +176,11 @@
   background-size: contain;
 }
 
-/* Foco visível ao navegar com Tab */
 .quiz__option:has(.quiz__radio:focus-visible) {
   outline: 2px solid var(--azul-escuro, #2c4764);
   outline-offset: 2px;
 }
 
-/* Estado 1: Correto (verde) */
 .quiz__option.is-correct {
   border-color: #2e7d32;
   background-color: #eef7ef;
@@ -200,7 +196,6 @@
   background: url("../../../assets/icons/check.svg") center / contain no-repeat;
 }
 
-/* Estado 2: Pendente / atenção (amarelo) */
 .quiz__option.is-pending {
   border-color: #f4b429;
   background-color: #fcf9ed;
@@ -217,7 +212,6 @@
     no-repeat;
 }
 
-/* Estado 3: Errado (vermelho) */
 .quiz__option.is-wrong {
   border-color: #e5484d;
   background-color: #fdf1f1;

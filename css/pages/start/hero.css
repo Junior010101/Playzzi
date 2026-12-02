@@ -4,7 +4,6 @@
  * - Usar block__element para elementos filhos do componente principal.
  * - Usar block--modifier (ou block__element--modifier) para variações. 
  */
-
 /* Block */
 .main {
   position: relative;

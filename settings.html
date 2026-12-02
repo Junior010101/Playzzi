@@ -82,7 +82,27 @@
           <li class="sidebar__item sidebar__item--bottom">
             <a
               href="#"
-              class="sidebar__link sidebar__link--active"
+              onclick="
+                event.preventDefault();
+                localStorage.clear();
+                window.location.href = 'index.html';
+              "
+              class="sidebar__link"
+              title="Logout"
+              aria-label="Sair do site"
+            >
+              <img
+                src="./assets/icons/exit.svg"
+                alt=""
+                aria-hidden="true"
+                width="24"
+                height="24"
+            /></a>
+          </li>
+          <li class="sidebar__item">
+            <a
+              href="settings.html"
+              class="sidebar__link"
               title="Configurações"
               aria-label="Configurações"
             >
