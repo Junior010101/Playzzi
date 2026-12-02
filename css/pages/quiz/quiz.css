@@ -8,15 +8,13 @@
 .main {
   background-color: var(--cinza-bg-home);
   min-height: calc(100vh - 100px);
-  padding: 24px 12px 0px 12px;
+  padding: 24px 12px 24px 12px;
 }
 
 .quiz {
   display: flex;
   width: 100%;
-  height: 80vh;
   flex-direction: column;
-  justify-content: center;
 }
 
 /* Element */
@@ -60,6 +58,7 @@
   overflow: hidden;
   background-color: #e5e7eb;
 }
+
 /* Firefox */
 .quiz__progress-bar::-moz-progress-bar {
   background-color: var(--laranja-primario);
@@ -81,7 +80,6 @@
 .quiz__body {
   display: flex;
   flex-direction: column;
-  margin: auto 0;
   position: relative;
   background-color: var(--branco);
   border-radius: 18px;
@@ -89,8 +87,9 @@
   padding-top: 28px;
   padding-bottom: 28px;
   box-shadow: 0 12px 42px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
+  overflow: hidden; /* mantido exatamente como você pediu */
 }
+
 .quiz__body::before {
   content: "";
   position: absolute;
@@ -107,6 +106,26 @@
   background-repeat: repeat-x;
   pointer-events: none;
   z-index: 2;
+}
+
+.quiz__form-scroll {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 250px);
+  overflow-y: scroll;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #9aa5b4 transparent;
+  scrollbar-gutter: stable;
+}
+
+.quiz__form-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quiz__form-scroll::-webkit-scrollbar-thumb {
+  background-color: #9aa5b4;
+  border-radius: 999px;
 }
 
 .quiz__fieldset {
@@ -145,6 +164,7 @@
 .quiz__option {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.75rem;
   padding: 0.9rem 1.1rem;
   border: 1px solid #d9dee5;
@@ -230,6 +250,8 @@
 .quiz__button {
   width: 220px;
   margin-left: auto;
+  flex-shrink: 0;
+  margin-bottom: 20px;
 }
 
 /* Modifier */
@@ -237,10 +259,15 @@
 /* Media query */
 @media screen and (min-width: 820px) {
   .main {
-    padding: 12px 24px 0px 104px;
+    padding: 12px 24px 24px 104px;
   }
+
+  .quiz__form-scroll {
+    max-height: calc(100dvh - 300px);
+  }
+
   .quiz__options {
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
   }
 }

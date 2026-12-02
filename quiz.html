@@ -174,25 +174,27 @@
         </header>
 
         <form id="quiz" action="#" class="quiz__body">
-          <fieldset class="quiz__fieldset">
-            <legend id="question-stem" class="quiz__question">...</legend>
-            <p
-              id="feedback"
-              class="quiz__feedback"
-              role="status"
-              aria-live="polite"
-            ></p>
+          <div class="quiz__form-scroll">
+            <fieldset class="quiz__fieldset">
+              <legend id="question-stem" class="quiz__question">...</legend>
+              <p
+                id="feedback"
+                class="quiz__feedback"
+                role="status"
+                aria-live="polite"
+              ></p>
 
-            <div class="quiz__options"></div>
-          </fieldset>
+              <div class="quiz__options"></div>
+            </fieldset>
 
-          <button
-            id="quiz-button"
-            type="submit"
-            class="button button--primary quiz__button"
-          >
-            Responder
-          </button>
+            <button
+              id="quiz-button"
+              type="submit"
+              class="button button--primary quiz__button"
+            >
+              Responder
+            </button>
+          </div>
         </form>
       </section>
     </main>
