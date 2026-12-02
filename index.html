@@ -232,74 +232,61 @@
       </section>
 
       <!-- Section 4: Quiz (Prévia) -->
-      <section class="quiz" id="previa">
-        <div class="quiz__container">
-          <!-- Barra de Progresso -->
-          <div class="quiz__progress-card">
-            <span class="quiz__progress-label">Pergunta 1 de 5</span>
-            <div
-              class="quiz__progress-track"
-              role="progressbar"
-              aria-valuenow="20"
-              aria-valuemin="0"
-              aria-valuemax="100"
-            >
-              <div class="quiz__progress-bar"></div>
-            </div>
+      <section id="previa" class="quiz" aria-labelledby="quiz-title">
+        <header class="quiz__header">
+          <div class="quiz__container">
+            <p id="quiz-issue" class="quiz__issue">Pergunta N de M</p>
           </div>
 
-          <!-- Card Principal do Quiz -->
-          <article class="quiz__card">
-            <div class="quiz__card-body">
-              <h3 class="quiz__question">
-                Qual é a proposta do Playzzi para aprender tecnologia?
-              </h3>
-              <p class="quiz__feedback"></p>
+          <progress
+            id="progress-bar"
+            class="quiz__progress-bar"
+            value="0"
+            max="100"
+          ></progress>
+        </header>
 
-              <fieldset class="quiz__options">
-                <legend class="quiz__sr-only">Opções de resposta</legend>
+        <form id="quiz" action="#" class="quiz__body">
+          <fieldset class="quiz__fieldset">
+            <legend id="question-stem" class="quiz__question">...</legend>
+            <p
+              id="feedback"
+              class="quiz__feedback"
+              role="status"
+              aria-live="polite"
+            ></p>
 
-                <label class="quiz__option">
-                  <input type="radio" name="quiz-answer" class="quiz__radio" />
-                  <span class="quiz__option-indicator"> </span>
-                  <span class="quiz__option-text">
-                    Aprender com quizzes e desafios, no seu próprio ritmo.
-                  </span>
-                </label>
+            <div class="quiz__options"></div>
+          </fieldset>
 
-                <label class="quiz__option">
-                  <input type="radio" name="quiz-answer" class="quiz__radio" />
-                  <span class="quiz__option-indicator"></span>
-                  <span class="quiz__option-text">
-                    Decorar conceitos sem colocar o conhecimento em prática.
-                  </span>
-                </label>
+          <button
+            id="quiz-button"
+            type="submit"
+            class="button button--primary quiz__button"
+          >
+            Responder
+          </button>
+        </form>
 
-                <label class="quiz__option">
-                  <input type="radio" name="quiz-answer" class="quiz__radio" />
-                  <span class="quiz__option-indicator"></span>
-                  <span class="quiz__option-text">
-                    Estudar apenas programação, sem explorar outras áreas.
-                  </span>
-                </label>
-
-                <label class="quiz__option">
-                  <input type="radio" name="quiz-answer" class="quiz__radio" />
-                  <span class="quiz__option-indicator"></span>
-                  <span class="quiz__option-text">
-                    Seguir um ritmo único, sem espaço para novas descobertas.
-                  </span>
-                </label>
-              </fieldset>
-
-              <footer class="quiz__card-footer">
-                <span class="quiz__meta">Sobre • Nossa proposta • 1/5</span>
-                <button type="button" class="quiz__btn-next">
-                  Próxima pergunta
-                </button>
-              </footer>
-            </div>
-          </article>
+        <!-- Tela de Resultado -->
+        <div class="quiz__result" id="quiz-result" hidden>
+          <div class="quiz__result-card">
+            <h3 class="quiz__result-title">Quiz Finalizado!</h3>
+            <p class="quiz__result-score">
+              <span id="quiz-result-score">0</span> pontos
+            </p>
+            <p class="quiz__result-stats">
+              <span id="quiz-result-acertos">0</span> acertos ·
+              <span id="quiz-result-erros">0</span> erros
+            </p>
+            <button
+              type="button"
+              id="quiz-result-btn"
+              class="button button--primary quiz__btn-next"
+            >
+              Jogar novamente
+            </button>
+          </div>
         </div>
       </section>
 

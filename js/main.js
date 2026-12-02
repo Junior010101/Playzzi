@@ -1,234 +1,292 @@
-/**
-- Playzzi - Script Interativo
-- Controla a interatividade do Quiz, navegação suave e comportamento de acordeão
- */
+const questions = [
+  {
+    step: 1,
+    total: 5,
+    question: "Qual é a proposta do Playzzi para aprender tecnologia?",
+    feedback: "",
+    options: [
+      {
+        text: "Aprender com quizzes e desafios, no seu próprio ritmo.",
+        correct: true,
+      },
+      {
+        text: "Decorar conceitos sem colocar o conhecimento em prática.",
+        correct: false,
+      },
+      {
+        text: "Estudar apenas programação, sem explorar outras áreas.",
+        correct: false,
+      },
+      {
+        text: "Seguir um ritmo único, sem espaço para novas descobertas.",
+        correct: false,
+      },
+    ],
+    meta: "Sobre • Nossa proposta • 1/5",
+  },
+  {
+    step: 2,
+    total: 5,
+    question: "Para quem a plataforma do Playzzi foi idealizada?",
+    feedback: "",
+    options: [
+      {
+        text: "Somente para programadores seniores com anos de experiência.",
+        correct: false,
+      },
+      {
+        text: "Para iniciantes e entusiastas que querem aprender se divertindo.",
+        correct: true,
+      },
+      {
+        text: "Apenas para pessoas que já dominam todas as linguagens.",
+        correct: false,
+      },
+      {
+        text: "Apenas para quem já possui diploma na área de computação.",
+        correct: false,
+      },
+    ],
+    meta: "Público • Nossa proposta • 2/5",
+  },
+  {
+    step: 3,
+    total: 5,
+    question: "O que você desenvolve enquanto joga no Playzzi?",
+    feedback: "",
+    options: [
+      {
+        text: "Apenas leitura passiva de teorias complexas.",
+        correct: false,
+      },
+      {
+        text: "Apenas memorização rápida de sintaxe sem contexto.",
+        correct: false,
+      },
+      {
+        text: "Raciocínio lógico, criatividade e resolução de problemas.",
+        correct: true,
+      },
+      {
+        text: "Acúmulo de horas de tela sem aprendizado prático.",
+        correct: false,
+      },
+    ],
+    meta: "Habilidades • Nossa proposta • 3/5",
+  },
+  {
+    step: 4,
+    total: 5,
+    question:
+      "Como o Playzzi torna o aprendizado de tecnologia mais acessível?",
+    feedback: "",
+    options: [
+      {
+        text: "Disponibilizando apenas apostilas densas em formato PDF.",
+        correct: false,
+      },
+      {
+        text: "Transformando conceitos complexos em desafios interativos e leves.",
+        correct: true,
+      },
+      {
+        text: "Cobrando mensalidades caras por mentorias presenciais.",
+        correct: false,
+      },
+      {
+        text: "Exigindo provas longas e exaustivas ao final de cada módulo.",
+        correct: false,
+      },
+    ],
+    meta: "Metodologia • Nossa proposta • 4/5",
+  },
+  {
+    step: 5,
+    total: 5,
+    question:
+      "Qual é a principal vantagem de aprender tecnologia através de quizzes interativos?",
+    feedback: "",
+    options: [
+      {
+        text: "Estudar obrigatoriamente em grupo com outras pessoas.",
+        correct: false,
+      },
+      {
+        text: "Esperar dias por uma correção manual dos exercícios.",
+        correct: false,
+      },
+      {
+        text: "Receber feedback imediato e testar o conhecimento de forma dinâmica.",
+        correct: true,
+      },
+      {
+        text: "Garantir que você nunca cometa nenhum erro durante os estudos.",
+        correct: false,
+      },
+    ],
+    meta: "Vantagens • Nossa proposta • 5/5",
+  },
+];
 
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Interatividade do Quiz
-  const quizOptions = document.querySelectorAll(".quiz__option");
-  const nextButton = document.querySelector(".quiz__btn-next");
-  const progressBar = document.querySelector(".quiz__progress-bar");
-  const progressLabel = document.querySelector(".quiz__progress-label");
-  const progressTrack = document.querySelector(".quiz__progress-track");
-  const questionTitle = document.querySelector(".quiz__question");
-  const feedbackText = document.querySelector(".quiz__feedback");
-  const metaText = document.querySelector(".quiz__meta");
+// Mantém as questões na ordem original; o embaralhamento das alternativas ocorre em renderizarPergunta
+const quizQuestions = [...questions];
 
-  const questions = [
-    {
-      step: 1,
-      total: 5,
-      question: "Qual é a proposta do Playzzi para aprender tecnologia?",
-      feedback: "",
-      options: [
-        {
-          text: "Estudar apenas programação, sem explorar outras áreas.",
-          correct: false,
-        },
-        {
-          text: "Aprender com quizzes e desafios, no seu próprio ritmo.",
-          correct: true,
-        },
-        {
-          text: "Seguir um ritmo único, sem espaço para novas descobertas.",
-          correct: false,
-        },
-        {
-          text: "Decorar conceitos sem colocar o conhecimento em prática.",
-          correct: false,
-        },
-      ],
-      meta: "Sobre • Nossa proposta • 1/5",
-    },
-    {
-      step: 2,
-      total: 5,
-      question: "Para quem a plataforma do Playzzi foi idealizada?",
-      feedback: "",
-      options: [
-        {
-          text: "Apenas para quem já possui diploma na área de computação.",
-          correct: false,
-        },
-        {
-          text: "Para iniciantes e entusiastas que querem aprender se divertindo.",
-          correct: true,
-        },
-        {
-          text: "Somente para programadores seniores com anos de experiência.",
-          correct: false,
-        },
-        {
-          text: "Apenas para pessoas que já dominam todas as linguagens.",
-          correct: false,
-        },
-      ],
-      meta: "Público • Nossa proposta • 2/5",
-    },
-    {
-      step: 3,
-      total: 5,
-      question: "O que você desenvolve enquanto joga no Playzzi?",
-      feedback: "",
-      options: [
-        {
-          text: "Acúmulo de horas de tela sem aprendizado prático.",
-          correct: false,
-        },
-        {
-          text: "Apenas leitura passiva de teorias complexas.",
-          correct: false,
-        },
-        {
-          text: "Raciocínio lógico, criatividade e resolução de problemas.",
-          correct: true,
-        },
-        {
-          text: "Apenas memorização rápida de sintaxe sem contexto.",
-          correct: false,
-        },
-      ],
-      meta: "Habilidades • Nossa proposta • 3/5",
-    },
-    {
-      step: 4,
-      total: 5,
-      question:
-        "Como o Playzzi torna o aprendizado de tecnologia mais acessível?",
-      feedback: "",
-      options: [
-        {
-          text: "Transformando conceitos complexos em desafios interativos e leves.",
-          correct: true,
-        },
-        {
-          text: "Exigindo provas longas e exaustivas ao final de cada módulo.",
-          correct: false,
-        },
-        {
-          text: "Cobrando mensalidades caras por mentorias presenciais.",
-          correct: false,
-        },
-        {
-          text: "Disponibilizando apenas apostilas densas em formato PDF.",
-          correct: false,
-        },
-      ],
-      meta: "Metodologia • Nossa proposta • 4/5",
-    },
-    {
-      step: 5,
-      total: 5,
-      question:
-        "Qual é a principal vantagem de aprender tecnologia através de quizzes interativos?",
-      feedback: "",
-      options: [
-        {
-          text: "Receber feedback imediato e testar o conhecimento de forma dinâmica.",
-          correct: true,
-        },
-        {
-          text: "Esperar dias por uma correção manual dos exercícios.",
-          correct: false,
-        },
-        {
-          text: "Garantir que você nunca cometa nenhum erro durante os estudos.",
-          correct: false,
-        },
-        {
-          text: "Estudar obrigatoriamente em grupo com outras pessoas.",
-          correct: false,
-        },
-      ],
-      meta: "Vantagens • Nossa proposta • 5/5",
-    },
-  ];
+let acertos = 0;
+let erros = 0;
 
-  let currentQuestionIndex = 0;
-  let isAnswered = false; // Controla o bloqueio das opções
+let quizStep = 0;
+let respondida = false;
+let opcoesAtuais = [];
 
-  function loadQuestion(index) {
-    const q = questions[index];
-    if (!q) return;
+const quizForm = document.getElementById("quiz");
+const quizButton = document.getElementById("quiz-button");
+const quizResult = document.getElementById("quiz-result");
+const quizResultScore = document.getElementById("quiz-result-score");
+const quizResultAcertos = document.getElementById("quiz-result-acertos");
+const quizResultErros = document.getElementById("quiz-result-erros");
+const quizResultBtn = document.getElementById("quiz-result-btn");
+const quizIssue = document.getElementById("quiz-issue");
+const progressBar = document.getElementById("progress-bar");
+const questionStem = document.getElementById("question-stem");
+const feedback = document.getElementById("feedback");
 
-    // Destrava o quiz e limpa as seleções anteriores para a nova pergunta
-    isAnswered = false;
+const renderizarPergunta = (questao, totalQuestoes) => {
+  const step = Number(questao.step) || 1;
+  const total =
+    Number(totalQuestoes) || Number(questao.total) || questions.length;
 
-    if (questionTitle) questionTitle.textContent = q.question;
-    if (feedbackText) feedbackText.textContent = q.feedback;
-    if (progressLabel)
-      progressLabel.textContent = `Pergunta ${q.step} de ${q.total}`;
-    if (metaText) metaText.textContent = q.meta;
+  const progresso = Math.round((step / total) * 100);
+  progressBar.value = progresso;
 
-    const percent = (q.step / q.total) * 100;
-    if (progressBar) progressBar.style.width = `${percent}%`;
-    if (progressTrack) progressTrack.setAttribute("aria-valuenow", percent);
+  quizIssue.textContent = `Pergunta ${step} de ${total}`;
+  questionStem.textContent = questao.question;
 
-    quizOptions.forEach((optionEl, optIdx) => {
-      const optData = q.options[optIdx];
-      if (!optData) return;
+  feedback.textContent = questao.feedback || "";
+  feedback.style.display = "none";
 
-      const textEl = optionEl.querySelector(".quiz__option-text");
-      const radioEl = optionEl.querySelector(".quiz__radio");
-      if (textEl) textEl.textContent = optData.text;
+  const container = document.querySelector(".quiz__options");
+  container.replaceChildren();
 
-      // Remove todas as classes de seleção e erro, e desmarca o rádio
-      optionEl.classList.remove(
-        "quiz__option--selected",
-        "quiz__option--incorrect",
-      );
-      if (radioEl) radioEl.checked = false;
-    });
+  const fragment = document.createDocumentFragment();
+  const opcoes = [...(questao.options || [])];
+
+  for (let i = opcoes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [opcoes[i], opcoes[j]] = [opcoes[j], opcoes[i]];
   }
 
-  // Clique em uma opção do quiz
-  quizOptions.forEach((option, optIdx) => {
-    option.addEventListener("click", () => {
-      // Se já foi respondido, ignora novos cliques (trava)
-      if (isAnswered) return;
+  opcoes.forEach((opcao, index) => {
+    const inputId = `quiz-preview-opt-${index + 1}`;
 
-      isAnswered = true; // Trava o quiz até clicar em próxima
+    const label = document.createElement("label");
+    label.className = "quiz__option";
+    label.htmlFor = inputId;
 
-      const q = questions[currentQuestionIndex];
-      const optData = q.options[optIdx];
+    const input = document.createElement("input");
+    input.className = "quiz__marker";
+    input.type = "radio";
+    input.name = "option";
+    input.id = inputId;
+    input.value = String(index + 1);
+    input.required = true;
 
-      // Remove classes anteriores de todas as opções
-      quizOptions.forEach((opt) =>
-        opt.classList.remove(
-          "quiz__option--selected",
-          "quiz__option--incorrect",
-        ),
-      );
+    const span = document.createElement("span");
+    span.textContent = opcao.text;
 
-      const radio = option.querySelector(".quiz__radio");
-      if (radio) radio.checked = true;
-
-      // Verifica se a opção clicada é a correta
-      if (optData && optData.correct) {
-        // Se for correta, aplica a classe padrão de selecionado (verde no seu CSS)
-        option.classList.add("quiz__option--selected");
-      } else {
-        // Se for incorreta, aplica uma classe de erro (vermelha)
-        option.classList.add(
-          "quiz__option--selected",
-          "quiz__option--incorrect",
-        );
-
-        // Opcional: Se quiser revelar qual era a correta automaticamente:
-        quizOptions.forEach((optEl, i) => {
-          if (q.options[i].correct) {
-            optEl.classList.add("quiz__option--selected");
-          }
-        });
-      }
-    });
+    label.appendChild(input);
+    label.appendChild(span);
+    fragment.appendChild(label);
   });
 
-  // Próxima pergunta
-  if (nextButton) {
-    nextButton.addEventListener("click", () => {
-      currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
-      loadQuestion(currentQuestionIndex);
-    });
+  container.appendChild(fragment);
+  opcoesAtuais = opcoes;
+};
+
+const responderNovaPergunta = () => {
+  respondida = false;
+  quizButton.textContent = "Responder";
+  feedback.style.display = "none";
+
+  renderizarPergunta(quizQuestions[quizStep], quizQuestions.length);
+};
+
+const finalizarQuiz = () => {
+  const pontuacao = acertos * 100;
+
+  quizResultScore.textContent = pontuacao;
+  quizResultAcertos.textContent = acertos;
+  quizResultErros.textContent = erros;
+
+  quizForm.hidden = true;
+  quizResult.hidden = false;
+};
+
+quizForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  // Se a pergunta já foi respondida, o submit avança para a próxima ou finaliza
+  if (respondida) {
+    if (quizStep < quizQuestions.length - 1) {
+      quizStep += 1;
+      responderNovaPergunta();
+    } else {
+      finalizarQuiz();
+    }
+
+    return;
   }
+
+  const questao = quizQuestions[quizStep];
+  const dados = Object.fromEntries(new FormData(quizForm).entries());
+  const opcaoEscolhida = opcoesAtuais[Number(dados?.option) - 1];
+  const acertou = Boolean(opcaoEscolhida?.correct);
+
+  if (acertou) {
+    acertos += 1;
+  } else {
+    erros += 1;
+  }
+
+  const container = document.querySelector(".quiz__options");
+  const input = container.querySelector(
+    `input[value="${String(dados?.option)}"]`,
+  );
+  const label = input?.closest("label");
+
+  container.querySelectorAll(".quiz__option").forEach((el) => {
+    el.classList.remove("is-correct", "is-wrong", "is-pending");
+  });
+
+  label?.classList.add(acertou ? "is-correct" : "is-wrong");
+
+  feedback.textContent = acertou
+    ? questao.feedback || "Correto! Você acertou essa vez. 🎉"
+    : questao.feedback || "Não foi dessa vez. Sem problemas, vamos de novo!";
+
+  feedback.style.display = "block";
+
+  quizButton.textContent =
+    quizStep === quizQuestions.length - 1 ? "Finalizar" : "Próxima questão";
+
+  container.querySelectorAll('input[name="option"]').forEach((el) => {
+    el.disabled = true;
+  });
+
+  respondida = true;
 });
+
+quizResultBtn.addEventListener("click", () => {
+  acertos = 0;
+  erros = 0;
+
+  quizStep = 0;
+  quizResult.hidden = true;
+  quizForm.hidden = false;
+
+  responderNovaPergunta();
+});
+
+quizStep = 0;
+respondida = false;
+quizButton.textContent = "Responder";
+responderNovaPergunta();
