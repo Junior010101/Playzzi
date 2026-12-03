@@ -47,6 +47,9 @@ const renderFeaturedCards = () => {
   quizzes.forEach((quiz) => {
     const article = document.createElement("article");
     article.classList.add("featured-card");
+    if (quiz[2]) {
+      article.setAttribute("aria-label", quiz[2]);
+    }
 
     const a = document.createElement("a");
     a.href = `quiz.html?q=${encodeURIComponent(encodeId(quiz[0]))}`;
@@ -75,10 +78,6 @@ const renderFeaturedCards = () => {
     const footer = document.createElement("div");
     footer.classList.add("featured-card__footer");
 
-    const description = document.createElement("p");
-    description.classList.add("featured-card__description");
-    description.textContent = quiz[2];
-
     const difficultyWrap = document.createElement("div");
     difficultyWrap.classList.add("featured-card__difficulty");
     difficultyWrap.setAttribute(
@@ -99,7 +98,6 @@ const renderFeaturedCards = () => {
       difficultyWrap.appendChild(icon);
     });
 
-    footer.appendChild(description);
     footer.appendChild(difficultyWrap);
 
     inner.appendChild(title);
@@ -112,6 +110,23 @@ const renderFeaturedCards = () => {
   });
 
   container.appendChild(fragment);
+
+  if (quizzes.length > 1) {
+    if (window._featuredInterval) {
+      clearInterval(window._featuredInterval);
+    }
+    window._featuredInterval = setInterval(() => {
+      const cardEl = container.querySelector(".featured-card");
+      if (!cardEl) return;
+      const cardWidth = cardEl.offsetWidth + 16;
+      const maxScrollLeft = container.scrollWidth - container.clientWidth;
+      if (container.scrollLeft >= maxScrollLeft - 5) {
+        container.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        container.scrollBy({ left: cardWidth, behavior: "smooth" });
+      }
+    }, 10000);
+  }
 };
 
 const updateCardContainer = async () => {
