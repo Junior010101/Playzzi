@@ -116,6 +116,7 @@ const renderFeaturedCards = () => {
       clearInterval(window._featuredInterval);
     }
     window._featuredInterval = setInterval(() => {
+      if (window.innerWidth >= 820) return;
       const cardEl = container.querySelector(".featured-card");
       if (!cardEl) return;
       const cardWidth = cardEl.offsetWidth + 16;
@@ -125,7 +126,7 @@ const renderFeaturedCards = () => {
       } else {
         container.scrollBy({ left: cardWidth, behavior: "smooth" });
       }
-    }, 10000);
+    }, 30000);
   }
 };
 
