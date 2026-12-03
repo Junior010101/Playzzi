@@ -78,6 +78,10 @@ const renderFeaturedCards = () => {
     const footer = document.createElement("div");
     footer.classList.add("featured-card__footer");
 
+    const description = document.createElement("p");
+    description.classList.add("featured-card__description");
+    description.textContent = quiz[2];
+
     const difficultyWrap = document.createElement("div");
     difficultyWrap.classList.add("featured-card__difficulty");
     difficultyWrap.setAttribute(
@@ -98,6 +102,7 @@ const renderFeaturedCards = () => {
       difficultyWrap.appendChild(icon);
     });
 
+    footer.appendChild(description);
     footer.appendChild(difficultyWrap);
 
     inner.appendChild(title);

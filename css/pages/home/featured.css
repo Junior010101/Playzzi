@@ -153,6 +153,7 @@
 }
 
 .featured-card__description {
+  display: block;
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 400;
