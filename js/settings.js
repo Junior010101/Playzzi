@@ -124,4 +124,18 @@ function exibirDados() {
   inputSenha.placeholder = "•".repeat(qtdBolinhas);
 }
 
+async function excluirUsuarioLogado() {
+  const idDecodificado = decodeld(dadosUsuario?.id);
+  if (!idDecodificado) {
+    window.alert("Usuário não identificado.");
+    return;
+  }
+  try {
+    await execute("DELETE FROM Cliente WHERE id = ?", [idDecodificado], CONFIG);
+  } catch (e) {
+    console.error(e);
+    window.alert("Erro ao conectar com o banco de dados. Tente novamente.");
+  }
+}
+
 exibirDados();
