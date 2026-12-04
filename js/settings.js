@@ -125,7 +125,7 @@ function exibirDados() {
 }
 
 async function excluirUsuarioLogado() {
-  const idDecodificado = decodeid(dadosUsuario?.id);
+  const idDecodificado = decodeId(dadosUsuario?.id);
 
   if (!idDecodificado) {
     window.alert("Usuário não identificado.");
