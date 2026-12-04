@@ -25,12 +25,6 @@
   gap: 18px;
 }
 
-.settings-theme {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
 /* Element */
 .settings__container {
   display: flex;
