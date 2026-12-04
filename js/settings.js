@@ -126,16 +126,26 @@ function exibirDados() {
 
 async function excluirUsuarioLogado() {
   const idDecodificado = decodeld(dadosUsuario?.id);
+
   if (!idDecodificado) {
     window.alert("Usuário não identificado.");
     return;
   }
+
+  const confirmou = window.confirm(
+    "Tem certeza de que deseja excluir sua conta? Essa ação não pode ser desfeita.",
+  );
+
+  if (!confirmou) {
+    return;
+  }
+
   try {
     await execute("DELETE FROM Cliente WHERE id = ?", [idDecodificado], CONFIG);
+    window.alert("Conta excluída com sucesso.");
   } catch (e) {
     console.error(e);
     window.alert("Erro ao conectar com o banco de dados. Tente novamente.");
   }
 }
-
 exibirDados();
