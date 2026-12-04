@@ -143,6 +143,7 @@ async function excluirUsuarioLogado() {
   try {
     await execute("DELETE FROM Cliente WHERE id = ?", [idDecodificado], CONFIG);
     window.alert("Conta excluída com sucesso.");
+    window.location.href = "index.html";
   } catch (e) {
     console.error(e);
     window.alert("Erro ao conectar com o banco de dados. Tente novamente.");
